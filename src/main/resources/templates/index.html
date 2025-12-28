@@ -1,48 +1,81 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Student Management</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
-        form { margin-bottom: 20px; }
-        input { margin: 5px; padding: 5px; }
-        button { padding: 5px 10px; margin: 5px; }
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      form {
+        margin-bottom: 20px;
+      }
+      input {
+        margin: 5px;
+        padding: 5px;
+      }
+      button {
+        padding: 5px 10px;
+        margin: 5px;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Student Management CRUD App</h1>
 
-    <form th:action="${student.id != null ? '/update/' + student.id : '/add'}" th:object="${student}" method="post">
-        <input type="hidden" th:field="*{id}" />
-        <label>Name: <input type="text" th:field="*{name}" required /></label><br>
-        <label>Course: <input type="text" th:field="*{course}" required /></label><br>
-        <button type="submit" th:text="${student.id != null ? 'Update' : 'Add'}">Add</button>
+    <form
+      th:action="${student.id != null ? '/update/' + student.id : '/add'}"
+      th:object="${student}"
+      method="post"
+    >
+      <input type="hidden" th:field="*{id}" />
+      <label>Name: <input type="text" th:field="*{name}" required /></label
+      ><br />
+      <label>Course: <input type="text" th:field="*{course}" required /></label
+      ><br />
+      <button type="submit" th:text="${student.id != null ? 'Update' : 'Add'}">
+        Add
+      </button>
     </form>
 
     <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Course</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="s : ${students}">
-                <td th:text="${s.id}"></td>
-                <td th:text="${s.name}"></td>
-                <td th:text="${s.course}"></td>
-                <td>
-                    <a th:href="'/edit/' + ${s.id}">Edit</a> |
-                    <a th:href="'/delete/' + ${s.id}" onclick="return confirm('Delete?')">Delete</a>
-                </td>
-            </tr>
-        </tbody>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Course</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="s : ${students}">
+          <td th:text="${s.id}"></td>
+          <td th:text="${s.name}"></td>
+          <td th:text="${s.course}"></td>
+          <td>
+            <a th:href="'/edit/' + ${s.id}">Edit</a> |
+            <a
+              th:href="'/delete/' + ${s.id}"
+              onclick="return confirm('Delete?')"
+              >Delete</a
+            >
+          </td>
+        </tr>
+      </tbody>
     </table>
-</body>
+  </body>
 </html>
