@@ -10,7 +10,6 @@ npm start
 ```
 
 - Backend endpoints:
-
   - `POST /students` - create student (JSON: {name, course})
   - `GET /students` - list students
   - `PUT /students/:id` - update student
